@@ -158,12 +158,6 @@ npm start
 - Enlaces de recuperación con vigencia de 15 minutos.
 - Limitación de solicitudes de autenticación y envío de reportes.
 
-## Publicación en GitHub
-
-No publiques `.env`, `node_modules/` ni credenciales. El archivo `.gitignore` ya excluye los dos primeros. Revisa también `prolog/bdc.pl` y cualquier imagen o dato de prueba antes de subirlos: utiliza información ficticia o anonimizada en un repositorio público. Conserva una base de conocimiento válida y escribible para ejecutar el proyecto.
-
-GitHub permite alojar el código fuente; para ejecutar la aplicación completa en Internet se necesita un servidor compatible con Node.js y SWI-Prolog. GitHub Pages por sí solo no ejecuta este backend.
-
 ## Conclusión
 
 SweetCharm integra desarrollo web, inteligencia artificial simbólica y servicios digitales para ofrecer una solución que facilita la gestión de productos y reseñas, así como la consulta de información útil para la administración de una cafetería.
