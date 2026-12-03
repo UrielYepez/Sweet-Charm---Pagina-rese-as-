@@ -8,7 +8,7 @@ El proyecto utiliza la arquitectura Modelo–Vista–Controlador (MVC) e integra
 
 ## Objetivo
 
-Facilitar la recopilación, clasificación y consulta de las opiniones de los clientes mediante una plataforma web que apoye la gestión de productos y la evaluación de la satisfacción del consumidor.
+Desarrollar una aplicacion web para recopilar, analizar y gestionar las reseñas de los clientes, para la toma de decisiones y la mejora de la calidad del servicio.
 
 ## Funcionalidades
 
@@ -161,3 +161,10 @@ npm start
 ## Conclusión
 
 SweetCharm integra desarrollo web, inteligencia artificial simbólica y servicios digitales para ofrecer una solución que facilita la gestión de productos y reseñas, así como la consulta de información útil para la administración de una cafetería.
+
+## Integrantes
+
+- Edwin Uriel Yepez Lopez
+- Alexia Estefania Jaime Martinez
+- Yasmin Alejandra Martinez Torres 
+
