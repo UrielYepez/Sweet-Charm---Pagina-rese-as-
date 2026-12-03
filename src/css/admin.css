@@ -1,0 +1,247 @@
+/* ========== VARIABLES Y RESET ========== */
+:root {
+  --bg-color: #f4f2ff; 
+  --text-dark: #2e2a4b; 
+  --text-light: #7b7a99; 
+  --accent-color: #b5a8e8; 
+  --accent-light: #e6e1ff; 
+  --border-color: #d8d4f0; 
+  --shadow: 0 4px 15px rgba(120, 100, 180, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* ========== PANTALLA DE LOGIN ========== */
+.login-screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-color); display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.login-box {
+  background: #fff; padding: 3rem 2rem; border-radius: 1rem;
+  box-shadow: var(--shadow); text-align: center; max-width: 400px; width: 90%;
+}
+.login-box h1 {
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; margin-bottom: 0.5rem;
+}
+.login-box h1 span { font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 1rem; color: var(--accent-color); }
+.login-box p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.login-box input {
+  width: 100%; padding: 1rem; border: 1px solid var(--border-color);
+  border-radius: 0.5rem; margin-bottom: 1rem; font-family: inherit; outline: none;
+}
+.login-box input:focus { border-color: var(--accent-color); }
+.login-box button {
+  width: 100%; padding: 1rem; background: var(--accent-color); color: white;
+  border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: background 0.2s;
+}
+.login-box button:hover { background: var(--text-dark); }
+
+/* ========== HEADER ADMIN ========== */
+.admin-header {
+  background: #fff; padding: 1.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100;
+}
+.admin-header h1 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; color: var(--text-dark); }
+.admin-header h1 span { font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 1rem; color: var(--accent-color); font-weight: 600; margin-left: 10px; }
+
+.btn-print {
+  background: var(--accent-color); color: white; border: none;
+  padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.2s;
+}
+.btn-print:hover { background: var(--text-dark); }
+
+/* ========== CONTENEDOR ========== */
+.container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+
+/* ========== TARJETAS DE RESUMEN ========== */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+.stat-card {
+  background: #fff; padding: 1.5rem; border-radius: 1rem;
+  box-shadow: var(--shadow); border: 1px solid var(--border-color);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.stat-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--accent-light); color: var(--accent-color);
+  display: flex; justify-content: center; align-items: center; font-size: 1.8rem;
+}
+.stat-info h3 { font-size: 0.9rem; color: var(--text-light); font-weight: 600; margin-bottom: 0.3rem; }
+.stat-info p { font-size: 1.8rem; font-weight: 700; color: var(--text-dark); }
+
+/* ========== SECCIÓN DE REPORTES ========== */
+.report-section {
+  background: #fff; padding: 2rem; border-radius: 1rem;
+  box-shadow: var(--shadow); border: 1px solid var(--border-color); margin-bottom: 2rem;
+}
+.report-section h2 {
+  font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--text-dark);
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Gráfico de barras CSS */
+.bar-chart { display: flex; flex-direction: column; gap: 1rem; }
+.bar-item { display: flex; align-items: center; gap: 1rem; }
+.bar-label { width: 150px; font-size: 0.9rem; font-weight: 600; }
+.bar-track { flex-grow: 1; background: var(--bg-color); height: 20px; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent-color); border-radius: 10px; transition: width 1s ease-in-out; }
+.bar-value { width: 50px; text-align: right; font-weight: 700; font-size: 0.9rem; }
+
+/* Lista de recomendaciones */
+.recommendations ul { list-style: none; }
+.recommendations li {
+  background: var(--bg-color); padding: 1rem; border-radius: 0.5rem;
+  margin-bottom: 0.8rem; border-left: 4px solid var(--accent-color);
+  font-size: 0.95rem; display: flex; align-items: flex-start; gap: 10px;
+}
+.recommendations li i { color: var(--accent-color); margin-top: 3px; }
+
+/* ========== FORMULARIO DE PRODUCTOS ========== */
+#productForm input {
+  padding: 0.8rem; border: 1px solid var(--border-color);
+  border-radius: 0.5rem; font-family: inherit; outline: none; width: 100%;
+}
+#productForm input:focus { border-color: var(--accent-color); }
+
+/* ========== TABLA DE PRODUCTOS ========== */
+#productTable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#productTable thead th { font-weight: 600; padding: 0.7rem 0.5rem; }
+#productTable tbody tr:hover { background: var(--bg-color); }
+#productTable td { padding: 0.6rem 0.5rem; vertical-align: middle; }
+
+/* ========== MODAL DE RESEÑAS ========== */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(46, 42, 75, 0.6); display: none;
+  justify-content: center; align-items: center; z-index: 2000; padding: 1rem;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  background: #fff; border-radius: 1rem; box-shadow: var(--shadow);
+  width: 100%; max-width: 520px; max-height: 85vh; display: flex; flex-direction: column;
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-color);
+}
+.modal-header h3 { font-size: 1.1rem; }
+.modal-close {
+  background: none; border: none; font-size: 1.5rem; cursor: pointer;
+  color: var(--text-light); line-height: 1;
+}
+.modal-close:hover { color: var(--text-dark); }
+.modal-body { padding: 1.2rem 1.5rem; overflow-y: auto; }
+
+/* Lista de reseñas en modal */
+.review-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+  background: var(--bg-color); padding: 0.7rem 1rem; border-radius: 0.5rem;
+  margin-bottom: 0.6rem; border-left: 4px solid var(--accent-color);
+}
+.review-stars { color: #f5b301; font-weight: 700; white-space: nowrap; }
+.review-actions { display: flex; gap: 0.3rem; }
+.review-actions button {
+  border: none; padding: 0.3rem 0.5rem; border-radius: 0.4rem;
+  cursor: pointer; font-size: 0.75rem; color: #fff;
+}
+.btn-edit-review { background: var(--accent-color); }
+.btn-edit-review:hover { background: var(--text-dark); }
+.btn-del-review { background: #d9534f; }
+.btn-del-review:hover { background: #b52b27; }
+
+/* Formulario agregar reseña */
+.add-review-form {
+  display: flex; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+.add-review-form select {
+  padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 0.5rem;
+  font-family: inherit; outline: none;
+}
+.add-review-form button {
+  padding: 0.6rem 1rem; background: var(--accent-color); color: #fff;
+  border: none; border-radius: 0.5rem; font-weight: 600; cursor: pointer;
+}
+.add-review-form button:hover { background: var(--text-dark); }
+
+/* ========== ESTILOS PARA IMPRESIÓN (PDF) ========== */
+@media print {
+  body { background: white; }
+  .admin-header, .btn-print, .login-screen, #productForm, #addProductContainer, #productTable, .modal-overlay { display: none !important; }
+  .container { margin: 0; padding: 0; max-width: 100%; }
+  .stat-card, .report-section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+  .bar-fill { background: #555 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .recommendations li { border-left-color: #555; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-header { flex-direction: column; gap: 1rem; text-align: center; }
+  .bar-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .bar-track, .bar-value { width: 100%; }
+  #productForm { grid-template-columns: 1fr !important; }
+  #productForm input { grid-column: span 1 !important; }
+  .add-review-form { flex-direction: column; }
+}
+.review-item { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.review-item > div { min-width:0; overflow-wrap:anywhere; }
+.btn-delete-review { flex-shrink:0; background:#fff0f0; color:#b42318; border:1px solid #e9a5a5; border-radius:6px; padding:7px 10px; font:inherit; font-size:12px; cursor:pointer; }
+.btn-delete-review:hover { background:#fbdada; }
+.btn-delete-review:disabled { opacity:.5; cursor:wait; }
+@media print { .btn-delete-review { display:none; } }
+.login-box [hidden]{display:none!important;}
+#toggleRegistro{margin-top:12px;background:transparent;color:var(--text-dark);border:1px solid #b6a6e8;}
+#loginError{margin-top:12px;}
+
+/* Estilos para el formulario de añadir producto */
+#addProductForm input[type="file"] {
+  background: #f9f9f9;
+  cursor: pointer;
+  font-family: inherit;
+}
+#addProductForm input[type="file"]::file-selector-button {
+  background: var(--accent-light);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.3rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 1rem;
+}
+
+/* Estilos para la tabla de bitácora */
+#bitacoraTable th, #bitacoraTable td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem;
+  color: var(--text-dark);
+}
+#bitacoraTable tbody tr:hover {
+  background: var(--bg-color);
+}
+#sesionActiva h2 { margin-bottom: 12px; }
+#sesionActiva p { margin: 12px 0 20px; }
+#regresarInicio { margin-top: 12px; background: transparent; color: var(--text-dark); border: 1px solid var(--accent-color); }
+#regresarInicio:hover { background: var(--accent-light); }
+
+/* Pantalla de sesion activa: paleta original SweetCharm */
+.login-screen:has(#sesionActiva:not([hidden])) { background: var(--bg-color); }
+#sesionActiva .session-icon { display: block; font-size: 2.5rem; color: var(--accent-color); margin: 1.25rem 0 0.75rem; }
+#sesionActiva h2 { color: var(--text-dark); font-size: 1.3rem; }
+#cerrarSesionOtra { background: var(--accent-color); color: var(--text-dark); font-family: inherit; border-radius: 1.5rem; }
+#cerrarSesionOtra:hover { background: var(--text-dark); color: white; }
+#regresarInicio { font-family: inherit; border-radius: 1.5rem; }
+
+/* Visibilidad de contraseña */
+.password-field { position: relative; }
+.login-box .password-field input { padding-right: 3rem; }
+.login-box .password-field .password-toggle { position: absolute; right: .5rem; top: .35rem; width: 2.4rem; height: 2.4rem; margin: 0; padding: 0; background: transparent; color: var(--text-dark); border: 0; cursor: pointer; }
+.login-box .password-field .password-toggle:hover { color: var(--accent-color); background: transparent; }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · SweetCharm</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <h1>SweetCharm <span>Admin</span></h1>
+      <div id="loginControls" hidden>
+      <p id="loginIntro">Ingresa con tu correo electrónico.</p>
+      <form id="loginForm">
+        <input id="adminName" placeholder="Nombre" autocomplete="name" hidden maxlength="80">
+        <input type="email" id="adminEmail" placeholder="Correo electrónico" autocomplete="email" required>
+        <div class="password-field"><input type="password" id="adminPass" placeholder="Contraseña" autocomplete="current-password" required minlength="8" maxlength="128"><button type="button" class="password-toggle" data-password="adminPass" aria-label="Mostrar contraseña" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button></div>
+        <p id="reglasPass" hidden>La contraseña debe tener mínimo 8 caracteres, una mayúscula y un carácter especial (por ejemplo: @, #, !).</p>
+        <input type="password" id="adminCode" placeholder="Código de registro" hidden>
+        <button id="loginSubmit" type="submit">Ingresar</button>
+      </form>
+      <button id="toggleRegistro" type="button">Registrarse</button>
+      <button id="recuperarPass" type="button">Olvidé mi contraseña</button>
+      <form id="resetForm" hidden><div class="password-field"><input id="nuevaPass" type="password" minlength="8" maxlength="128" required placeholder="Nueva contraseña" autocomplete="new-password"><button type="button" class="password-toggle" data-password="nuevaPass" aria-label="Mostrar contraseña" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button></div><p>Usa mínimo 8 caracteres, una mayúscula y un carácter especial.</p><button type="submit">Cambiar contraseña</button></form>
+      <p><a href="/">Volver a la página principal</a></p>
+      <p id="loginError" role="status" style="display:none"></p>
+      </div>
+      <div id="sesionActiva" hidden>
+        <i class="fas fa-user-check session-icon" aria-hidden="true"></i>
+        <h2>Sesión iniciada</h2>
+        <p>Ya tienes una sesión iniciada en otra pestaña.</p>
+        <button id="cerrarSesionOtra" type="button">Cerrar sesión</button>
+        <button id="regresarInicio" type="button">Regresar a la página principal</button>
+        <p id="sesionError" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO DEL PANEL (Oculto hasta iniciar sesión) -->
+  <div id="adminContent" style="display: none;">
+    <!-- HEADER ADMIN -->
+    <header class="admin-header">
+      <h1>SweetCharm <span>Panel de Administración</span></h1>
+      <span id="adminNombre"></span>
+      <button id="cerrarSesion" class="btn-print">Cerrar sesión</button>
+      <a href="/" class="btn-print">Volver al inicio</a>
+      <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Imprimir / Guardar PDF</button>
+      <button type="button" id="enviarReporte" class="btn-print"><i class="fas fa-envelope"></i> Enviar reporte por correo</button>
+    </header>
+    <p id="estadoCorreo" role="status" style="text-align:center"></p>
+
+    <div class="container">
+      
+      <!-- TARJETAS DE ESTADÍSTICAS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-comment-dots"></i></div>
+          <div class="stat-info">
+            <h3>Total de Reseñas</h3>
+            <p id="totalReseñas">0</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-star"></i></div>
+          <div class="stat-info">
+            <h3>Promedio General</h3>
+            <p id="promedioGeneral">0.0 / 5</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-crown"></i></div>
+          <div class="stat-info">
+            <h3>El Más Querido</h3>
+            <p id="masQuerido" style="font-size: 1.2rem; line-height: 1.2;">Calculando...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN: GESTIÓN DE PRODUCTOS -->
+      <div class="report-section">
+        <h2 style="margin-bottom: 1rem;"><i class="fas fa-box"></i> Gestión de Productos</h2>
+        
+        <p>Productos de MongoDB Atlas y reseñas de Prolog.</p>
+        <button class="btn-print" onclick="actualizarPanel()">Actualizar datos</button>
+        <p id="estadoDatos" role="status"></p>
+        
+        <div style="overflow-x:auto; margin-bottom: 2rem;">
+          <table id="productTable">
+            <thead>
+              <tr style="background: var(--accent-light); text-align:left;">
+                <th>Nombre</th>
+                <th>Promedio</th>
+                <th>Reseñas</th>
+                <th>Opiniones</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- FORMULARIO PARA AÑADIR PRODUCTO (SIEMPRE VISIBLE) -->
+        <div id="addProductContainer" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed var(--border-color);">
+          <h3 style="margin-bottom: 1rem; color: var(--text-dark);"><i class="fas fa-plus-circle"></i> Nuevo Platillo</h3>
+          <form id="addProductForm" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px;">
+            <input type="text" id="newProdName" placeholder="Nombre del platillo" required style="padding: 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+            <input type="number" id="newProdPrice" placeholder="Precio (ej. 45.50)" step="0.01" required style="padding: 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+            <input type="text" id="newProdDesc" placeholder="Descripción breve" required style="padding: 0.8rem; border-radius: 0.5rem; border: 1px solid var(--border-color);">
+            <input type="file" id="newProdImg" accept="image/*" required style="padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 0.5rem;">
+            <button type="submit" class="btn-print" style="align-self: flex-start; background: var(--accent-color);">Guardar Producto</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CONTENEDOR DE BITÁCORA (SIEMPRE VISIBLE) -->
+      <div class="report-section">
+        <h2 style="margin-bottom: 1rem;"><i class="fas fa-clipboard-list"></i> Bitácora de actividad</h2>
+        <div style="overflow-x: auto;">
+          <table id="bitacoraTable" style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+            <thead>
+              <tr style="background: var(--accent-light); text-align: left;">
+                <th style="padding: 0.7rem;">Fecha y Hora</th>
+                <th style="padding: 0.7rem;">Usuario</th>
+                <th style="padding: 0.7rem;">Correo</th>
+                <th style="padding: 0.7rem;">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="bitacoraTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REPORTE: LO MÁS VENDIDO / QUERIDO (GRÁFICO) -->
+      <div class="report-section">
+        <h2><i class="fas fa-chart-bar"></i> Productos Mejor Calificados (Lo más querido)</h2>
+        <div class="bar-chart" id="barChartContainer"></div>
+      </div>
+
+      <!-- REPORTE: CÓMO MEJORAR LAS VENTAS (RECOMENDACIONES) -->
+      <div class="report-section recommendations">
+        <h2><i class="fas fa-lightbulb"></i> Estrategias para Mejorar las Ventas</h2>
+        <ul id="recommendationsList"></ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL DE RESEÑAS -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="reviewModalTitle">Reseñas del producto</h3>
+        <button class="modal-close" onclick="cerrarModalReseñas()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SweetCharm - Reseñas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/reseñas.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">INICIO</a><a href="#">NOSOTROS</a><a href="#">MENÚ</a>
+            <a href="#">GALERÍA</a><a href="#">BLOG</a>
+        </nav>
+        <div class="logo">SweetCharm</div>
+    </header>
+    <main>
+        <div class="form-wrapper">
+            <h2 class="form-title"><i class="fa-solid fa-pencil title-icon"></i> Deja tu reseña</h2>
+            <p class="form-subtitle">¡Cuéntanos qué te pareció tu postre favorito!</p>
+            <form id="reviewForm" class="form-container">
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="Tu nombre" maxlength="80" required>
+                </div>
+                <div class="input-group">
+                    <select id="foodName" required>
+                        <option value="">Cargando productos...</option>
+                    </select>
+                </div>
+                <div class="rating-container">
+                    <p>Califica tu experiencia:</p>
+                    <div class="rating">
+                        <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
+                        <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                        <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                        <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                        <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <textarea id="comment" rows="3" maxlength="1000" placeholder="Escribe tu comentario aquí..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submitButton">
+                    <i class="fa-solid fa-paper-plane"></i> Publicar Reseña
+                </button>
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </main>
+    <script src="/js/reseñas.js"></script>
+</body>
+</html>
